@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ioreda Service Apartment | Book your stay</title>
+<meta name="description" content="Book your stay at Ioreda Service Apartment. Send a booking request online and get confirmation on WhatsApp.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121212; --ink-2:#26211A; --ivory:#F8F4EA; --paper:#FFFFFF;
+  --brass:#D4A72C; --brass-text:#80600A; --line:#E4DCC8; --muted:#4F4B43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-0.015em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-text)}
+.on-dark .eyebrow{color:var(--brass)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;border:0;background:var(--brass);color:var(--ink)}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;border:1.5px solid #fff;color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+
+/* header + hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.5}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,18,.92) 0%,rgba(18,18,18,.7) 55%,rgba(18,18,18,.35) 100%)}
+.hero .wrap{position:relative;z-index:1}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:Fraunces,serif;font-weight:700;font-size:20px;line-height:1.15}
+.brand small{display:block;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.24em;font-weight:600;color:var(--brass);text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px;font-weight:500}
+nav a:not(.btn):hover{color:var(--brass)}
+nav .btn{min-height:44px;padding:8px 20px}
+.hero-body{padding:64px 0 112px;max-width:720px;display:flex;flex-direction:column;gap:24px}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05}
+.hero p{margin:0;font-size:19px;color:#D8E3DF;max-width:560px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
+
+/* sections */
+section.block{padding:88px 0}
+.head{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:44px}
+.head h2{font-size:clamp(30px,4vw,40px);line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.gallery figure{margin:0;border-radius:20px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{padding:14px 20px;font-weight:600}
+.photo{aspect-ratio:4/3;background:linear-gradient(135deg,#E9E4D6,#F2E7C6);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:14px;color:var(--muted);background-size:cover;background-position:center}
+.card .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:24px}
+.card p{margin:0;color:var(--muted)}
+.price{font-weight:600;color:var(--brass-text)}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink)}
+.badge.big{background:var(--ink);color:var(--brass)}
+.card .btn{margin-top:auto;background:var(--ink);color:#fff}
+.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.amen{padding:26px;border:1px solid var(--line);border-top:4px solid var(--brass);border-radius:16px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+.amen h3{font-size:20px}
+.amen p{margin:0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.step .n{width:52px;height:52px;border-radius:50%;background:var(--brass);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-weight:700;font-size:22px;margin-bottom:12px}
+.step h3{font-size:22px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted)}
+
+/* booking */
+.book{background:linear-gradient(200deg,var(--ink) 0%,var(--ink-2) 100%);color:#fff;position:relative}
+.book .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.book-copy{flex:1 1 360px;display:flex;flex-direction:column;gap:22px}
+.book-copy h2{font-size:clamp(32px,4.4vw,46px);line-height:1.08}
+.book-copy p{margin:0;font-size:18px;color:#D8E3DF}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:center}
+.ticks svg{flex:none}
+form{flex:1 1 460px;min-width:0;background:var(--paper);color:var(--ink);border-radius:24px;border-top:6px solid var(--brass);padding:34px;display:flex;flex-direction:column;gap:18px}
+form h3{font-size:26px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}
+label{font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #8A958F;border-radius:12px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--brass);outline-offset:1px;border-color:var(--ink)}
+.nights{font-weight:600;color:var(--brass-text);min-height:24px}
+.err{color:#9B1C1C;font-weight:600;min-height:22px;font-size:15px}
+form .btn{min-height:54px;font-size:17px;font-weight:700}
+.note{font-size:14px;color:var(--muted)}
+
+/* contact */
+.info{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--brass);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:6px}
+.info .eyebrow{margin-bottom:2px}
+.info a.link{font-weight:600;color:var(--brass-text);text-decoration:underline}
+footer{background:var(--ink);color:#C3D2CD;font-size:14px}
+footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+@media (max-width:560px){form{padding:24px}.hero-body{padding:40px 0 80px}section.block{padding:64px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero on-dark" id="top">
+  <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#top" aria-label="Ioreda Service Apartment home">
+        <img src="logo.svg" width="44" height="44" alt="">
+        <span>Ioreda<small>Service Apartment</small></span>
+      </a>
+      <nav>
+        <a href="#rooms">Rooms</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#book">Book now</a>
+      </nav>
+    </header>
+    <div class="hero-body">
+      <div class="eyebrow">Stay Relaxed&hellip; Feel at Home</div>
+      <h1>Reserve your room at Ioreda Service Apartment.</h1>
+      <p>Choose your dates and room, send your request in a minute, and get confirmation on WhatsApp. No account needed.</p>
+      <div class="cta-row">
+        <a class="btn" href="#book">Check availability</a>
+        <a class="btn ghost" href="#rooms">See rooms</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROOMS -->
+<section class="block" id="rooms">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Rooms</div>
+      <h2>Choose where you'll stay</h2>
+    </div>
+    <div class="grid" id="rooms-grid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="block alt" id="gallery">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Gallery</div>
+      <h2>Take a look around</h2>
+    </div>
+    <div class="gallery" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="block" id="amenities">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">What's included</div>
+      <h2>Comforts for your stay</h2>
+    </div>
+    <div class="grid" id="amen-grid"></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="block alt" id="how">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">How booking works</div>
+      <h2>Three simple steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Send your request</h3><p>Pick your dates, guests and room, then fill in your name and phone number.</p></div>
+      <div class="step"><div class="n">2</div><h3>We confirm on WhatsApp</h3><p>Your request opens in WhatsApp. We reply to confirm availability and details.</p></div>
+      <div class="step"><div class="n">3</div><h3>Arrive and settle in</h3><p>Come on your check-in date and we'll have your room ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="block book on-dark" id="book">
+  <div class="wrap">
+    <div class="book-copy">
+      <div class="eyebrow">Book a room</div>
+      <h2>Request your dates in a minute</h2>
+      <p>Fill in the form and send it straight to us on WhatsApp. We reply to confirm your booking.</p>
+      <ul class="ticks">
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C99A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>No account or sign-up</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C99A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>Confirmation straight from the hotel</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C99A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>Ask for anything special in your request</li>
+      </ul>
+    </div>
+
+    <form id="booking" novalidate>
+      <h3>Booking request</h3>
+      <div class="row">
+        <div class="f"><label for="checkin">Check-in</label><input id="checkin" type="date" required></div>
+        <div class="f"><label for="checkout">Check-out</label><input id="checkout" type="date" required></div>
+      </div>
+      <div class="nights" id="nights" aria-live="polite"></div>
+      <div class="row">
+        <div class="f"><label for="guests">Guests</label>
+          <select id="guests">
+            <option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option>
+            <option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option>
+            <option value="7+">7 or more</option>
+          </select></div>
+        <div class="f"><label for="room">Room</label><select id="room"></select></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="name">Your name</label><input id="name" type="text" autocomplete="name" placeholder="Full name" required></div>
+        <div class="f"><label for="phone">Phone or WhatsApp</label><input id="phone" type="tel" autocomplete="tel" placeholder="e.g. 0801 234 5678" required></div>
+      </div>
+      <div class="f"><label for="note">Special requests (optional)</label><textarea id="note" rows="3" placeholder="Arrival time, extra bed, anything else"></textarea></div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit">Send booking on WhatsApp</button>
+      <div class="note">This opens WhatsApp with your details ready to send. Your booking is confirmed once the hotel replies.</div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Find us</div>
+      <h2>Contact Ioreda Service Apartment</h2>
+    </div>
+    <div class="grid">
+      <div class="info"><div class="eyebrow">Address</div><div id="c-address"></div><a class="link" id="c-map" href="#" target="_blank" rel="noopener">Open in Google Maps</a></div>
+      <div class="info"><div class="eyebrow">Phone</div><a id="c-phone" href="#"></a></div>
+      <div class="info"><div class="eyebrow">Check-in and check-out</div><div>Check-in: <span id="c-in"></span></div><div>Check-out: <span id="c-out"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="font-size:17px;color:#fff"><img src="logo.svg" width="34" height="34" alt=""><span>Ioreda Service Apartment</span></div>
+    <span>&copy; 2026 Ioreda Service Apartment. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK. Replace each [PLACEHOLDER] with real details.
+   ============================================================ */
+var CONFIG = {
+  name: "Ioreda Service Apartment",
+  // WhatsApp number with country code, digits only. Example: "2348012345678".
+  // Leave empty and WhatsApp will let the guest pick the contact.
+  whatsapp: "",
+  phone: "[PHONE NUMBER]",
+  address: "[ADDRESS]",
+  checkInTime: "[CHECK-IN TIME]",
+  checkOutTime: "[CHECK-OUT TIME]",
+  mapsLink: "https://maps.app.goo.gl/hU9jLL7QNUkZB97V9",
+  // Optional photo for the top of the page, e.g. "images/hero.jpg". Leave "" for none.
+  heroImage: "images/exterior.jpg",
+  // Add, remove or rename rooms freely. "image" is optional, e.g. "images/room-5.jpg".
+  rooms: [
+    // "size" shows as a label on the card: "Smaller room" or "Big room".
+    // Swap each "image" to the right photo for that room.
+    { name: "Room 101", size: "Smaller room", price: "₦10,000 per night", desc: "[Add beds and features]", image: "images/room-1.jpg", alt: "Bed with white linen, black and gold runner and cushion" },
+    { name: "Room 102", size: "Smaller room", price: "₦10,000 per night", desc: "[Add beds and features]", image: "images/room-2.jpg", alt: "Bedroom with bed, bedside table, wall lights and black curtains" },
+    { name: "Room 103", size: "Big room",     price: "₦15,000 per night", desc: "[Add beds and features]", image: "images/room-3.jpg", alt: "Bed under the Ioreda Service Apartment sign" },
+    { name: "Room 104", size: "Big room",     price: "₦15,000 per night", desc: "[Add beds and features]", image: "images/room-4.jpg", alt: "Bedroom with the Ioreda Service Apartment sign and black curtains" },
+    { name: "Room 105", size: "Smaller room", price: "₦10,000 per night", desc: "[Add beds and features]", image: "" },
+    { name: "Room 106", size: "Smaller room", price: "₦10,000 per night", desc: "[Add beds and features]", image: "" },
+    { name: "Room 107", size: "Big room",     price: "₦15,000 per night", desc: "[Add beds and features]", image: "" }
+  ],
+  gallery: [
+    { image: "images/exterior.jpg", caption: "Our entrance", alt: "Front of Ioreda Service Apartment at dusk with the lit signboard" },
+    { image: "images/reception.jpg", caption: "Reception", alt: "Reception desk at Ioreda Service Apartment with a receptionist in uniform" }
+  ],
+  amenities: [
+    { name: "[Amenity 1]", desc: "[One line about it]" },
+    { name: "[Amenity 2]", desc: "[One line about it]" },
+    { name: "[Amenity 3]", desc: "[One line about it]" },
+    { name: "[Amenity 4]", desc: "[One line about it]" }
+  ]
+};
+/* ============================================================ */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  if (CONFIG.heroImage) { $("hero-bg").style.backgroundImage = "url('" + CONFIG.heroImage + "')"; }
+
+  // Rooms + room select
+  var grid = $("rooms-grid"), sel = $("room");
+  CONFIG.rooms.forEach(function (r, i) {
+    var card = el("article", "card");
+    var ph = el("div", "photo", r.image ? "" : "Add a photo of this room");
+    ph.setAttribute("role", "img"); ph.setAttribute("aria-label", r.image ? (r.alt || r.name) : "Photo placeholder for " + r.name);
+    if (r.image) ph.style.backgroundImage = "url('" + r.image + "')";
+    var body = el("div", "body");
+    body.appendChild(el("h3", null, r.name));
+    if (r.size) body.appendChild(el("span", "badge" + (r.size.toLowerCase().indexOf("big") === 0 ? " big" : ""), r.size));
+    body.appendChild(el("div", "price", r.price));
+    body.appendChild(el("p", null, r.desc));
+    var btn = el("a", "btn", "Book this room"); btn.href = "#book";
+    btn.addEventListener("click", function () { sel.value = String(i); });
+    body.appendChild(btn);
+    card.appendChild(ph); card.appendChild(body); grid.appendChild(card);
+    var o = el("option", null, r.name); o.value = String(i); sel.appendChild(o);
+  });
+
+  // Gallery
+  CONFIG.gallery.forEach(function (g) {
+    var fig = el("figure"); var img = el("img"); img.src = g.image; img.alt = g.alt || g.caption; img.loading = "lazy";
+    fig.appendChild(img); fig.appendChild(el("figcaption", null, g.caption)); $("gallery-grid").appendChild(fig);
+  });
+
+  // Amenities
+  CONFIG.amenities.forEach(function (a) {
+    var d = el("div", "amen"); d.appendChild(el("h3", null, a.name)); d.appendChild(el("p", null, a.desc)); $("amen-grid").appendChild(d);
+  });
+
+  // Contact
+  $("c-address").textContent = CONFIG.address;
+  $("c-map").href = CONFIG.mapsLink;
+  var ph = $("c-phone"); ph.textContent = CONFIG.phone;
+  var digits = CONFIG.phone.replace(/[^+\d]/g, "");
+  ph.href = digits.replace(/\D/g, "").length >= 7 ? "tel:" + digits : "#contact";
+  $("c-in").textContent = CONFIG.checkInTime; $("c-out").textContent = CONFIG.checkOutTime;
+
+  // Dates
+  var ci = $("checkin"), co = $("checkout");
+  function iso(d) { var m = d.getMonth() + 1, day = d.getDate(); return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day; }
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  var today = new Date(); ci.min = iso(today);
+  co.min = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1));
+  function nights() {
+    if (!ci.value || !co.value) return 0;
+    return Math.round((parse(co.value) - parse(ci.value)) / 86400000);
+  }
+  function refresh() {
+    if (ci.value) {
+      var next = parse(ci.value); next.setDate(next.getDate() + 1);
+      co.min = iso(next);
+      if (co.value && parse(co.value) < next) co.value = "";
+    }
+    var n = nights();
+    $("nights").textContent = n > 0 ? n + (n === 1 ? " night" : " nights") : "";
+  }
+  ci.addEventListener("change", refresh); co.addEventListener("change", refresh);
+
+  // Send to WhatsApp
+  function pretty(s) { return parse(s).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
+  $("booking").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("err"); err.textContent = "";
+    var name = $("name").value.trim(), phone = $("phone").value.trim();
+    if (!ci.value || !co.value) { err.textContent = "Please choose your check-in and check-out dates."; return; }
+    if (nights() < 1) { err.textContent = "Check-out must be after check-in."; return; }
+    if (!name || !phone) { err.textContent = "Please enter your name and phone number."; return; }
+    var room = CONFIG.rooms[+sel.value], n = nights();
+    var lines = [
+      "Hello " + CONFIG.name + ", I would like to book a room.",
+      "Name: " + name,
+      "Phone: " + phone,
+      "Room: " + room.name + (room.size ? " (" + room.size + ")" : ""),
+      "Check-in: " + pretty(ci.value),
+      "Check-out: " + pretty(co.value) + " (" + n + (n === 1 ? " night" : " nights") + ")",
+      "Guests: " + $("guests").value
+    ];
+    var note = $("note").value.trim(); if (note) lines.push("Special requests: " + note);
+    var base = CONFIG.whatsapp ? "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") : "https://wa.me/";
+    window.open(base + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
