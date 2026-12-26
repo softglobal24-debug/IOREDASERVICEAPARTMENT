@@ -232,8 +232,8 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
     </div>
     <div class="grid">
       <div class="info"><div class="eyebrow">Address</div><div id="c-address"></div><a class="link" id="c-map" href="#" target="_blank" rel="noopener">Open in Google Maps</a></div>
-      <div class="info"><div class="eyebrow">Phone</div><a id="c-phone" href="#"></a></div>
-      <div class="info"><div class="eyebrow">Check-in and check-out</div><div>Check-in: <span id="c-in"></span></div><div>Check-out: <span id="c-out"></span></div></div>
+      <div class="info"><div class="eyebrow">Phone and WhatsApp</div><a id="c-phone" href="#"></a><a class="link" id="c-wa" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+      <div class="info" id="c-times"><div class="eyebrow">Check-in and check-out</div><div>Check-in: <span id="c-in"></span></div><div>Check-out: <span id="c-out"></span></div></div>
     </div>
   </div>
 </section>
@@ -253,11 +253,11 @@ var CONFIG = {
   name: "Ioreda Service Apartment",
   // WhatsApp number with country code, digits only. Example: "2348012345678".
   // Leave empty and WhatsApp will let the guest pick the contact.
-  whatsapp: "",
-  phone: "[PHONE NUMBER]",
-  address: "[ADDRESS]",
-  checkInTime: "[CHECK-IN TIME]",
-  checkOutTime: "[CHECK-OUT TIME]",
+  whatsapp: "2348157561320",
+  phone: "0815 756 1320",
+  address: "1st Gate, Federal Housing Authority, North Bank, Makurdi",
+  checkInTime: "00:00 (12:00 midnight)",
+  checkOutTime: "24 hours after check-in",
   mapsLink: "https://maps.app.goo.gl/hU9jLL7QNUkZB97V9",
   // Optional photo for the top of the page, e.g. "images/hero.jpg". Leave "" for none.
   heroImage: "images/exterior.jpg",
@@ -278,10 +278,10 @@ var CONFIG = {
     { image: "images/reception.jpg", caption: "Reception", alt: "Reception desk at Ioreda Service Apartment with a receptionist in uniform" }
   ],
   amenities: [
-    { name: "[Amenity 1]", desc: "[One line about it]" },
-    { name: "[Amenity 2]", desc: "[One line about it]" },
-    { name: "[Amenity 3]", desc: "[One line about it]" },
-    { name: "[Amenity 4]", desc: "[One line about it]" }
+    { name: "Free Wi-Fi", desc: "Stay connected throughout your stay at no extra cost." },
+    { name: "Fresh white linen", desc: "Comfortable beds dressed in clean white linen." },
+    { name: "Reception desk", desc: "A friendly welcome when you arrive." },
+    { name: "Easy booking", desc: "Choose your dates and room online and confirm on WhatsApp." }
   ]
 };
 /* ============================================================ */
@@ -296,14 +296,14 @@ var CONFIG = {
   var grid = $("rooms-grid"), sel = $("room");
   CONFIG.rooms.forEach(function (r, i) {
     var card = el("article", "card");
-    var ph = el("div", "photo", r.image ? "" : "Add a photo of this room");
+    var ph = el("div", "photo", r.image ? "" : "Photo coming soon");
     ph.setAttribute("role", "img"); ph.setAttribute("aria-label", r.image ? (r.alt || r.name) : "Photo placeholder for " + r.name);
     if (r.image) ph.style.backgroundImage = "url('" + r.image + "')";
     var body = el("div", "body");
     body.appendChild(el("h3", null, r.name));
     if (r.size) body.appendChild(el("span", "badge" + (r.size.toLowerCase().indexOf("big") === 0 ? " big" : ""), r.size));
     body.appendChild(el("div", "price", r.price));
-    body.appendChild(el("p", null, r.desc));
+    if (r.desc && r.desc.charAt(0) !== "[") body.appendChild(el("p", null, r.desc));
     var btn = el("a", "btn", "Book this room"); btn.href = "#book";
     btn.addEventListener("click", function () { sel.value = String(i); });
     body.appendChild(btn);
@@ -319,6 +319,7 @@ var CONFIG = {
 
   // Amenities
   CONFIG.amenities.forEach(function (a) {
+    if (a.name.charAt(0) === "[") return;
     var d = el("div", "amen"); d.appendChild(el("h3", null, a.name)); d.appendChild(el("p", null, a.desc)); $("amen-grid").appendChild(d);
   });
 
@@ -329,6 +330,8 @@ var CONFIG = {
   var digits = CONFIG.phone.replace(/[^+\d]/g, "");
   ph.href = digits.replace(/\D/g, "").length >= 7 ? "tel:" + digits : "#contact";
   $("c-in").textContent = CONFIG.checkInTime; $("c-out").textContent = CONFIG.checkOutTime;
+  if (CONFIG.checkInTime.charAt(0) === "[" || CONFIG.checkOutTime.charAt(0) === "[") $("c-times").style.display = "none";
+  $("c-wa").href = CONFIG.whatsapp ? "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") : "https://wa.me/";
 
   // Dates
   var ci = $("checkin"), co = $("checkout");
